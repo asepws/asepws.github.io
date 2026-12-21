@@ -15,15 +15,10 @@
   }
 
   body {
-    <!--background-color: #0b0f19;
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(220, 38, 38, 0.14) 0%, transparent 45%),
-      radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.05) 0%, transparent 60%); -->
-	background-color: #0b0f19;
+    background-color: #0b0f19;
     background-image:
       linear-gradient(rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.85)),
-      url("asepws-arena-live.jpg");
+      url("/images/asepws-arena-live.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -52,15 +47,82 @@
     background-size: 80px 80px;
   }
 
+  /* ================= LAYOUT 2 KOLOM (OPSI 2) ================= */
   .container {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1120px;
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  /* KOLOM KIRI: PANEL BROSUR */
+  .brosur-panel {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 18px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .brosur-panel:hover {
+    transform: translateY(-4px);
+    border-color: #facc15;
+    box-shadow: 0 18px 40px rgba(250, 204, 21, 0.18);
+  }
+
+  .brosur-img-wrap {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
     align-items: center;
-    gap: 20px;
+    justify-content: center;
+    background: #0b0f19;
+  }
+
+  .brosur-img-wrap img {
+    width: 100%;
+    height: 100%;
+    max-height: 76vh;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .brosur-panel:hover .brosur-img-wrap img {
+    transform: scale(1.02);
+  }
+
+  .brosur-caption {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.1);
+    border: 1px solid rgba(250, 204, 21, 0.25);
+    padding: 7px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* KOLOM KANAN: HEADER, KARTU MENU, FOOTER */
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-width: 0;
   }
 
   /* BANNER UTAMA */
@@ -105,7 +167,7 @@
   }
 
   .hero-banner h1 {
-    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
     font-weight: 900;
     letter-spacing: 1px;
     background: linear-gradient(180deg, #ffffff 30%, #facc15 100%);
@@ -116,7 +178,7 @@
 
   .hero-banner p {
     color: #94a3b8;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     max-width: 560px;
     margin: 0 auto;
     line-height: 1.45;
@@ -127,20 +189,20 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 12px;
   }
 
   .menu-card {
     background: rgba(28, 35, 51, 0.85);
     border: 1px solid #334155;
     border-radius: 14px;
-    padding: 16px 18px;
+    padding: 14px 16px;
     text-decoration: none;
     color: inherit;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     position: relative;
     overflow: hidden;
@@ -163,17 +225,17 @@
   .card-top {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .card-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     flex-shrink: 0;
   }
 
@@ -184,14 +246,14 @@
   .accent-emerald .card-icon { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); }
 
   .card-title {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 800;
     color: #f8fafc;
     margin-bottom: 2px;
   }
 
   .card-tag {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -206,16 +268,16 @@
 
   .card-desc {
     color: #94a3b8;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     line-height: 1.4;
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .card-action {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: #e2e8f0;
     padding-top: 8px;
@@ -242,8 +304,153 @@
     color: #94a3b8;
   }
 
-  /* RESPONSIF HP & TABLET */
-  @media (max-width: 820px) {
+  /* ================= MODAL PREVIEW GAMBAR ================= */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.88);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-content {
+    position: relative;
+    max-width: 1000px;
+    width: 100%;
+    max-height: 92vh;
+    background: #111827;
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.25s ease;
+  }
+
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid #334155;
+  }
+
+  .modal-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #facc15;
+  }
+
+  .modal-close {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .modal-close:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  .modal-body {
+    position: relative;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0f19;
+    overflow: auto;
+    min-height: 260px;
+  }
+
+  .modal-body img {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+  }
+
+  .modal-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+  }
+
+  .modal-nav-btn:hover {
+    background: #facc15;
+    color: #0b0f19;
+  }
+
+  .modal-nav-btn.prev { left: 14px; }
+  .modal-nav-btn.next { right: 14px; }
+
+  .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(15, 23, 42, 0.95);
+    border-top: 1px solid #334155;
+    font-size: 0.84rem;
+    color: #94a3b8;
+  }
+
+  .modal-counter {
+    color: #facc15;
+    font-weight: 700;
+  }
+
+  /* ================= RESPONSIF HP & TABLET ================= */
+  @media (max-width: 1080px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 960px) {
     body {
       height: auto;
       min-height: 100vh;
@@ -251,8 +458,25 @@
       justify-content: flex-start;
       padding: 20px 14px;
     }
+    .container {
+      grid-template-columns: 1fr;
+    }
+    .right-panel {
+      order: 1;
+    }
+    .brosur-panel {
+      order: 2;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .brosur-img-wrap img {
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 560px) {
     .menu-grid {
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 1fr;
     }
   }
 </style>
@@ -262,142 +486,281 @@
   <div class="court-lines"></div>
 
   <main class="container">
-    <!-- BANNER UTAMA -->
-    <header class="hero-banner">
-      <div class="hero-badge">🏸 Badminton Skor Dashboard · Portal Utama</div>
-      <h1>Badminton Skor v.2</h1>
-      <p>Sistem Skor digital sederhana tapi handal dalam pertandingan Bulutangkis. <br>Dengan fitur-fitur dibawah ini.</p>
-    </header>
+    <!-- KOLOM KIRI: BROSUR -->
+    <aside class="brosur-panel" onclick="openModal('brosur')" title="Klik untuk memperbesar brosur">
+      <div class="brosur-img-wrap">
+        <img src="Badminton Skor v.2 Arena Promo.jpeg" alt="Brosur Badminton Skor v.2">
+      </div>
+      <div class="brosur-caption">🔍 Klik brosur untuk memperbesar</div>
+    </aside>
 
-    <!-- KARTU PILIHAN MENU -->
-    <section class="menu-grid">
+    <!-- KOLOM KANAN: HEADER + KARTU MENU + FOOTER -->
+    <div class="right-panel">
+      <!-- BANNER UTAMA -->
+      <header class="hero-banner">
+        <div class="hero-badge">🏸 Badminton Skor Dashboard · Portal Utama</div>
+        <h1>Badminton Skor v.2</h1>
+        <p>Sistem Skor digital sederhana tapi handal dalam pertandingan Bulutangkis. <br>Dengan fitur-fitur dibawah ini.</p>
+      </header>
 
-      <!-- 1. Ganda Perorangan -->
-      <a href="/index" class="menu-card accent-blue">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">🏸</div>
-            <div>
-              <div class="card-title">Ganda Perorangan</div>
-              <div class="card-tag">Match pertandingan biasa</div>
+      <!-- KARTU PILIHAN MENU -->
+      <section class="menu-grid">
+
+        <!-- 1. Ganda Perorangan -->
+        <div class="menu-card accent-blue" onclick="openModal('ganda-perorangan')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🏸</div>
+              <div>
+                <div class="card-title">Ganda Perorangan</div>
+                <div class="card-tag">Match pertandingan biasa</div>
+              </div>
             </div>
+            <p class="card-desc">
+              Mulai pertandingan ganda perorangan langsung di papan skor dengan pengaturan poin 15 / 21 &amp; Deuce / No Deuce.
+            </p>
           </div>
-          <p class="card-desc">
-            Mulai pertandingan ganda perorangan langsung di papan skor dengan pengaturan poin 15 / 21 &amp; Deuce / No Deuce.
-          </p>
+          <div class="card-action">
+            <span>Lihat Preview</span>
+            <span class="card-arrow">→</span>
+          </div>
         </div>
-        <div class="card-action">
-          <span>Atur pasangan ganda</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
 
-      <!-- 2. Ganda Beregu / TIM -->
-      <a href="" class="menu-card accent-red">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">👥</div>
-            <div>
-              <div class="card-title">Ganda Beregu / TIM</div>
-              <div class="card-tag">3 Partai Antar Tim</div>
+        <!-- 2. Ganda Beregu / TIM -->
+        <div class="menu-card accent-red" onclick="openModal('ganda-tim')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">👥</div>
+              <div>
+                <div class="card-title">Ganda Beregu / TIM</div>
+                <div class="card-tag">3 Partai Antar Tim</div>
+              </div>
             </div>
+            <p class="card-desc">
+              Atur komposisi 3 pasangan antar tim dan pantau akumulasi kemenangan tim secara otomatis.
+            </p>
           </div>
-          <p class="card-desc">
-            Atur komposisi 3 pasangan antar tim dan pantau akumulasi kemenangan tim secara otomatis.
-          </p>
+          <div class="card-action">
+            <span>Lihat Preview</span>
+            <span class="card-arrow">→</span>
+          </div>
         </div>
-        <div class="card-action">
-          <span>Atur Tim</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
 
-      <!-- 3. Turnamen -->
-      <a href="" class="menu-card accent-gold">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">🏆</div>
-            <div>
-              <div class="card-title">Turnamen</div>
-              <div class="card-tag">Jadwal &amp; Klasemen</div>
+        <!-- 3. Turnamen -->
+        <div class="menu-card accent-gold" onclick="openModal('turnamen')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🏆</div>
+              <div>
+                <div class="card-title">Turnamen</div>
+                <div class="card-tag">Jadwal &amp; Klasemen</div>
+              </div>
             </div>
+            <p class="card-desc">
+              Kelola jadwal pertandingan grup, kirim partai ke papan skor TV, dan pantau klasemen otomatis secara real-time.
+            </p>
           </div>
-          <p class="card-desc">
-            Kelola jadwal pertandingan grup, kirim partai ke papan skor TV, dan pantau klasemen otomatis secara real-time.
-          </p>
+          <div class="card-action">
+            <span>Lihat Preview</span>
+            <span class="card-arrow">→</span>
+          </div>
         </div>
-        <div class="card-action">
-          <span>Buka Turnamen</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
 
-      <!-- 4. Pilihan Skor -->
-      <a href="" class="menu-card accent-cyan">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">⏱️</div>
-            <div>
-              <div class="card-title">Multi Skor</div>
-              <div class="card-tag">Pilih Skor 15 atau 21</div>
+        <!-- 4. Pilihan Skor -->
+        <div class="menu-card accent-cyan" onclick="openModal('multi-skor')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">⏱️</div>
+              <div>
+                <div class="card-title">Multi Skor</div>
+                <div class="card-tag">Pilih Skor 15 atau 21</div>
+              </div>
             </div>
+            <p class="card-desc">
+              Atur sistem skor dengan format 15 atau 21, dengan sistem rubber game, tanpa rubber game, deuce atau tanpa deuce
+            </p>
           </div>
-          <p class="card-desc">
-            Atur sistem skor dengan format 15 atau 21, dengan sistem rubber game, tanpa rubber game, deuce atau tanpa deuce
-          </p>
+          <div class="card-action">
+            <span>Lihat Preview</span>
+            <span class="card-arrow">→</span>
+          </div>
         </div>
-        <div class="card-action">
-          <span>Atur Setingan Skor</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
 
-      <!-- 5. Riwayat Pertandingan -->
-      <a href="" class="menu-card accent-emerald">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">📚</div>
-            <div>
-              <div class="card-title">Riwayat Pertandingan & Backup/Restore</div>
-              <div class="card-tag">Arsip &amp; Backup + Restore</div>
+        <!-- 5. Riwayat Pertandingan -->
+        <div class="menu-card accent-emerald" onclick="openModal('riwayat')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">📚</div>
+              <div>
+                <div class="card-title">Riwayat Pertandingan & Backup/Restore</div>
+                <div class="card-tag">Arsip &amp; Backup + Restore</div>
+              </div>
             </div>
+            <p class="card-desc">
+              Daftar lengkap hasil pertandingan ganda perorangan / ganda antar tim yang tersimpan di server. Termasuk pencadangan dan pengembalian data.
+            </p>
           </div>
-          <p class="card-desc">
-            Daftar lengkap hasil pertandingan ganda perorangan / ganda antar tim yang tersimpan di server. Termasuk pencadangan dan pengembalian data.
-          </p>
+          <div class="card-action">
+            <span>Lihat Preview</span>
+            <span class="card-arrow">→</span>
+          </div>
         </div>
-        <div class="card-action">
-          <span>Lihat Riwayat</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
 
-      <!-- 6. Live Skor Online -->
-      <a href="" class="menu-card accent-cyan">
-        <div>
-          <div class="card-top">
-            <div class="card-icon">⏱️</div>
-            <div>
-              <div class="card-title">Live Skor</div>
-              <div class="card-tag">Real time Skor </div>
+        <!-- 6. Live Skor Online -->
+        <div class="menu-card accent-cyan" onclick="openModal('live-skor')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">⏱️</div>
+              <div>
+                <div class="card-title">Live Skor</div>
+                <div class="card-tag">Real time Skor </div>
+              </div>
             </div>
+            <p class="card-desc">
+              Sistem penyajian skor secara real time atau live, selama berlangsungnya pertandingan 1 Match
+            </p>
           </div>
-          <p class="card-desc">
-            Sistem penyajian skor secara real time atau live, selama berlangsungnya pertandingan 1 Match
-          </p>
+          <div class="card-action">
+            <span>Lihat Preview</span>
+            <span class="card-arrow">→</span>
+          </div>
         </div>
-        <div class="card-action">
-          <span>Live Skor</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
 
-    </section>
+      </section>
 
-    <footer class="footer-note">
-      <strong>Sistem Skor Pertandingan Badminton v.2</strong> · Terhubung via WebSocket &amp; Remote HP <br>© 2026 Asep WS · VGH Rw.21, Babelan, Bekasi.
-    </footer>
+      <footer class="footer-note">
+        <strong>Sistem Skor Pertandingan Badminton v.2</strong> · Terhubung via WebSocket &amp; Remote HP <br>© 2026 Asep WS · VGH Rw.21, Babelan, Bekasi.
+      </footer>
+    </div>
   </main>
+
+  <!-- MODAL PREVIEW GAMBAR -->
+  <div id="imageModal" class="modal-overlay" onclick="handleOutsideClick(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title">Judul Fitur</div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <button id="prevBtn" class="modal-nav-btn prev" onclick="changeSlide(-1)" aria-label="Sebelumnya">&#10094;</button>
+        <img id="modalImage" src="" alt="Preview Fitur">
+        <button id="nextBtn" class="modal-nav-btn next" onclick="changeSlide(1)" aria-label="Berikutnya">&#10095;</button>
+      </div>
+      <div class="modal-footer">
+        <span id="modalCaption">Keterangan gambar</span>
+        <span id="modalCounter" class="modal-counter">1 / 1</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Daftar gambar untuk brosur dan masing-masing kartu
+    const cardGalleries = {
+      'brosur': {
+        title: 'Brosur Badminton Skor v.2',
+        images: [
+          { src: '/images/Badminton-Skor-v.2-Arena-Promo.jpg', caption: 'Brosur promosi resmi Badminton Skor v.2' }
+        ]
+      },
+      'ganda-perorangan': {
+        title: 'Ganda Perorangan',
+        images: [
+          { src: '/images/Seting-Ganda-Perorangan.jpg', caption: 'Pengaturan nama tim & pemain Ganda Perorangan' },
+          { src: '/images/Set-Start-Ganda-Perorangan.jpg', caption: 'Konfirmasi siap dimulai untuk Ganda Perorangan' }
+        ]
+      },
+      'ganda-tim': {
+        title: 'Ganda Beregu / TIM',
+        images: [
+          { src: '/images/Seting-Ganda-Antar-Tim.jpg', caption: 'Pengaturan komposisi 3 pasangan antar tim' },
+          { src: '/images/Set-Start-Ganda-Antar-Tim.jpg', caption: 'Konfirmasi siap dimulai untuk Antar Tim — Ganda 1' }
+        ]
+      },
+      'turnamen': {
+        title: 'Turnamen',
+        images: [
+          { src: '/images/Jadwal-Pertandingan.jpg', caption: 'Tampilan publik Jadwal Pertandingan & Hasil' },
+          { src: '/images/Manajemen-Jadwal-Pertandingan.jpg', caption: 'Mode admin Manajemen Jadwal Pertandingan' },
+          { src: '/images/Manajemen-Klasemen-Pertandingan.jpg', caption: 'Mode admin Manajemen Klasemen Grup' }
+        ]
+      },
+      'multi-skor': {
+        title: 'Multi Skor',
+        images: [
+          { src: '/images/Pengaturan-Sistem-Skor.jpg', caption: 'Pengaturan sistem skor 15 / 21 & Deuce / No Deuce' }
+        ]
+      },
+      'riwayat': {
+        title: 'Riwayat Pertandingan & Backup/Restore',
+        images: [
+          { src: '/images/riwayat-pertandingan-ganda-perorangan.jpg', caption: 'Akses menu Riwayat Pertandingan Ganda Perorangan' },
+		  { src: '/images/riwayat-pertandingan-ganda-antar-tim.jpg', caption: 'Akses menu Riwayat Pertandingan Ganda Antar Tim' }
+        ]
+      },
+      'live-skor': {
+        title: 'Live Skor',
+        images: [
+          { src: '/images/liveskor-landscape.jpg', caption: 'Tampilan Live Skor real-time tanpa refresh' }
+        ]
+      }
+    };
+
+    let currentGallery = null;
+    let currentIndex = 0;
+
+    const modal = document.getElementById('imageModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalCounter = document.getElementById('modalCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function openModal(key) {
+      currentGallery = cardGalleries[key];
+      if (!currentGallery || !currentGallery.images.length) return;
+      currentIndex = 0;
+      modalTitle.textContent = currentGallery.title;
+      updateModalContent();
+      modal.classList.add('active');
+    }
+
+    function updateModalContent() {
+      const item = currentGallery.images[currentIndex];
+      modalImage.src = item.src;
+      modalImage.alt = item.caption;
+      modalCaption.textContent = item.caption;
+      modalCounter.textContent = `${currentIndex + 1} / ${currentGallery.images.length}`;
+
+      const showNav = currentGallery.images.length > 1;
+      prevBtn.style.display = showNav ? 'flex' : 'none';
+      nextBtn.style.display = showNav ? 'flex' : 'none';
+    }
+
+    function changeSlide(direction) {
+      if (!currentGallery) return;
+      const total = currentGallery.images.length;
+      currentIndex = (currentIndex + direction + total) % total;
+      updateModalContent();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    function handleOutsideClick(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (!modal.classList.contains('active')) return;
+      if (event.key === 'Escape') closeModal();
+      if (event.key === 'ArrowLeft') changeSlide(-1);
+      if (event.key === 'ArrowRight') changeSlide(1);
+    });
+  </script>
 
 </body>
 </html>
